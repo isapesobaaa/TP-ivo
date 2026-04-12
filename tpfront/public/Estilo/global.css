@@ -78,3 +78,40 @@ li {
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+
+
+/* pruebas  */
+
+.tips-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 20px;
+    margin-top: 40px; 
+}
+
+.tips-container h3 {
+    margin-bottom: 10px;
+    color: #00ff88; 
+}
+
+footer {
+    margin-top: 50px;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.03);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.9rem;
+}
+
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1; 
+}
