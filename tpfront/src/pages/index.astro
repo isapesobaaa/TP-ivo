@@ -1,0 +1,45 @@
+---
+---
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard de Tareas</title>
+  <link rel="stylesheet" href="/src/styles/global.css">
+</head>
+
+<body>
+
+  <header>
+    <h1> Dashboard de Tareas</h1>
+  </header>
+
+  <main>
+
+    <!-- SECCIÓN 1: AGREGAR TAREA -->
+    <section class="card">
+      <h2>Agregar tarea</h2>
+      <input type="text" id="taskInput" placeholder="Escribí una tarea...">
+      <button id="addBtn">Agregar</button>
+    </section>
+
+    <!-- SECCIÓN 2: LISTA -->
+    <section class="card">
+      <h2>Mis tareas</h2>
+      <ul id="taskList"></ul>
+    </section>
+
+    <!-- SECCIÓN 3: ESTADÍSTICAS -->
+    <section class="card">
+      <h2>Estado</h2>
+      <p>Total: <span id="total">0</span></p>
+      <p>Completadas: <span id="completed">0</span></p>
+    </section>
+
+  </main>
+
+  <script src="/src/scripts/app.js"></script>
+</body>
+</html>
