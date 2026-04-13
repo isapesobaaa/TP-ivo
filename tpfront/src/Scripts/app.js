@@ -1,3 +1,5 @@
+let tasks = JSON.parse(localStorage.getItem("mis_tareas")) || [];
+
 const input = document.getElementById("taskInput");
 const btn = document.getElementById("addBtn");
 const list = document.getElementById("taskList");
@@ -5,70 +7,69 @@ const list = document.getElementById("taskList");
 const totalSpan = document.getElementById("total");
 const completedSpan = document.getElementById("completed");
 
-let tasks = [];
+render();
 
-btn.addEventListener("click", () => {
-  const text = input.value.trim();
+addBtn.addEventListener("click", () => {
+    if (input.value.trim() === "") return;
 
-  if (text === "") return;
+    const task = {
+        id: Date.now(),
+        text: input.value,
+        done: false
+    };
 
-  const task = {
-    id: Date.now(),
-    text: text,
-    done: false
-  };
-
-  tasks.push(task);
-  input.value = "";
-
-  render();
+    tasks.push(task);
+    input.value = "";
+    render();
 });
 
 function render() {
-  list.innerHTML = "";
+    list.innerHTML = "";
 
-  tasks.forEach(task => {
-    const li = document.createElement("li");
-    if (task.done) {
-      li.classList.add("completed");
-    }
+    tasks.forEach(task => {
+        const li = document.createElement("li");
+        if (task.done) {
+            li.classList.add("completed");
+        }
 
-    // Creamos el contenido
-    li.innerHTML = `
-      <span>${task.text}</span>
-      <div>
-        <button class="btn-toggle">✓</button>
-        <button class="btn-remove">🗑</button>
-      </div>
-    `;
-    const toggleBtn = li.querySelector(".btn-toggle");
-    const removeBtn = li.querySelector(".btn-remove");
+li.innerHTML = `
+            <span>${task.text}</span>
+            <div>
+                <button class="btn-toggle">✓</button>
+                <button class="btn-remove">🗑</button>
+            </div>
+        `;
 
-    toggleBtn.addEventListener("click", () => toggle(task.id));
-    removeBtn.addEventListener("click", () => removeTask(task.id));
+        // Asignamos las funciones directamente a los botones
+        const toggleBtn = li.querySelector(".btn-toggle");
+        const removeBtn = li.querySelector(".btn-remove");
 
-    list.appendChild(li);
-  });
+        toggleBtn.addEventListener("click", () => toggle(task.id));
+        removeBtn.addEventListener("click", () => removeTask(task.id));
+        list.appendChild(li);
+    });
 
-  updateStats();
+    localStorage.setItem("mis_tareas", JSON.stringify(tasks));
+
+    updateStats();
 }
 
 function toggle(id) {
-  tasks = tasks.map(t =>
-    t.id === id ? { ...t, done: !t.done } : t
-  );
-  render();
+    tasks = tasks.map(t => 
+        t.id === id ? { ...t, done: !t.done } : t
+    );
+    render();
 }
 
 function removeTask(id) {
-  tasks = tasks.filter(t => t.id !== id);
-  render();
+    tasks = tasks.filter(t => t.id !== id);
+    render();
 }
 
 function updateStats() {
-  const total = tasks.length;
-  const completed = tasks.filter(t => t.done).length;
+    const total = tasks.length;
+    const completed = tasks.filter(t => t.done).length;
 
-  totalSpan.textContent = total;
-  completedSpan.textContent = completed;
+    totalSpan.textContent = total;
+    completedSpan.textContent = completed;
 }
